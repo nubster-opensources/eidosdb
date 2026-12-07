@@ -84,7 +84,7 @@ impl Segment {
     /// Appends `count` records (a flat slice of `count * dimension` floats) and
     /// fsyncs. Does not remap; visibility through the map updates on `remap`.
     pub fn append(&mut self, values: &[f32]) -> Result<(), StorageError> {
-        if values.len() % self.dimension != 0 {
+        if !values.len().is_multiple_of(self.dimension) {
             return Err(StorageError::Corruption(format!(
                 "append length {} is not a multiple of dimension {}",
                 values.len(),
