@@ -1,4 +1,4 @@
-//! Compatibility bridge from redb's v2 file format to the v3 format used by redb 4.
+//! Compatibility bridge from redb's v2 file format to the v3 format used since redb 4.
 
 use redb::{Database, DatabaseError};
 use std::path::Path;
@@ -34,7 +34,7 @@ fn upgrade_v2_file(path: &Path) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::open;
-    use redb::{ReadableDatabase, TableDefinition};
+    use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 
     const TABLE_V2: redb_v2::TableDefinition<&str, u64> =
         redb_v2::TableDefinition::new("migration_probe");
