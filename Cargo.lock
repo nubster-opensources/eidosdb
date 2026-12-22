@@ -445,7 +445,7 @@ dependencies = [
  "postcard",
  "proptest",
  "redb 2.6.3",
- "redb 4.1.0",
+ "redb 5.0.1",
  "serde",
  "tempfile",
  "thiserror",
@@ -1149,9 +1149,9 @@ dependencies = [
 
 [[package]]
 name = "redb"
-version = "4.1.0"
+version = "5.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e925444704b5f17d32bf42f5b6e2df050bceebc3dcd6e71cc73dafe8092e839"
+checksum = "ef6032b210f6fbd634cb44e40f960d25b7b48f93f7e6a7d4b4e30692f5c7717c"
 dependencies = [
  "libc",
 ]
