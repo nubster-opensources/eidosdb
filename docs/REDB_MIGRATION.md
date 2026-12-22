@@ -1,8 +1,9 @@
 # redb 2 to redb 4 migration
 
-EidosDB uses redb 4.1.0, whose minimum Rust version is 1.89 and which only
-opens redb file-format v3 databases. Releases before this change used redb
-2.6.3 and created file-format v2 databases by default.
+EidosDB moved from redb 2.6.3, which created file-format v2 databases by
+default, to redb 4.1.0, which only opens file-format v3 databases. It now uses
+redb 5, which keeps file format v3: see [redb 4 to redb 5](#redb-4-to-redb-5).
+The upgrade behavior below applies to v2 databases opened by either version.
 
 ## Upgrade behavior
 
@@ -35,3 +36,10 @@ with a redb 2.6-compatible tool before retrying.
 EidosDB stores only string, byte-slice, and integer redb keys and values. It
 does not use the variable-width tuple encoding changed by redb file format v3,
 so no EidosDB row-schema conversion is required.
+
+## redb 4 to redb 5
+
+redb 5 keeps file format v3, so a database written through redb 4 opens without
+a migration step. redb 5 changes the encoding of `Option<&str>`,
+`Option<String>`, `Option<bool>` and `Option<char>`. EidosDB tables use none of
+these types, so existing rows are read unchanged.
